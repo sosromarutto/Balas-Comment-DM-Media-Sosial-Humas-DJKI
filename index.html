@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hasil Laporan DM Humas</title>
+<title>Hasil Laporan DM Humas v.1.0.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
@@ -153,7 +153,7 @@
     color:var(--navy);
     margin-bottom:6px;
   }
-  select, input[type=date], input[type=text]{
+  select, input[type=date], input[type=text], textarea{
     width:100%;
     padding:10px 12px;
     border:1px solid var(--line);
@@ -164,7 +164,8 @@
     color:var(--ink);
     appearance:auto;
   }
-  select:focus, input:focus{
+  textarea{ resize:vertical; min-height:100px; font-family:inherit; line-height:1.5; }
+  select:focus, input:focus, textarea:focus{
     outline:2px solid var(--gold);
     outline-offset:1px;
     border-color:var(--gold);
@@ -251,6 +252,7 @@
   .platform-tt{color:#111;font-weight:600;}
   .platform-fb{color:#1877F2;font-weight:600;}
   .platform-x{color:#111;font-weight:600;}
+  .platform-th{color:#6B4FBB;font-weight:600;}
   .del-btn{
     border:none;background:transparent;color:#B0453F;cursor:pointer;font-size:12px;font-weight:600;
   }
@@ -386,6 +388,90 @@
   #accessGate button{ width:100%; }
   #appRoot{ display:none; }
   #appRoot.ready{ display:block; }
+  .paste-zone{
+    margin-top:8px;
+    border:1.5px dashed var(--line);
+    border-radius:7px;
+    background:#FCFBF8;
+    padding:12px;
+    min-height:44px;
+    font-size:12.5px;
+    color:var(--ink);
+    cursor:text;
+    caret-color:transparent;
+    outline:none;
+  }
+  .paste-zone:empty::before{ content:attr(data-placeholder); color:var(--muted); }
+  .paste-zone:focus{ border-color:var(--gold); background:#FFFBEF; }
+  .paste-zone.flash{ border-color:var(--green, #2F7A4F); background:#EEF7F1; }
+  .alt-box{
+    border:1px dashed var(--line);
+    border-radius:7px;
+    background:#F6F3EC;
+    padding:10px 12px;
+    min-height:42px;
+  }
+  .alt-jawaban{ font-size:12.5px; line-height:1.7; }
+  .alt-jawaban a{ color:var(--navy); word-break:break-all; }
+  .alt-jawaban .alt-sub{ padding-left:14px; }
+  .foto-slots{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0,1fr));
+    gap:8px;
+    margin-top:8px;
+  }
+  .foto-slot{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:8px;
+    background:#FCFBF8;
+    transition:border-color .2s, background .2s;
+  }
+  .foto-slot.flash{ border-color:var(--green); background:#EEF7F1; }
+  .foto-slot-title{ font-size:12px; font-weight:600; color:var(--navy); margin-bottom:6px; }
+  .foto-slot .paste-zone{
+    margin-top:0; min-height:78px; padding:8px;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; font-size:11.5px;
+  }
+  .foto-slot-filled{ text-align:center; }
+  .foto-slot-filled img{
+    width:100%; max-height:90px; object-fit:contain;
+    border-radius:6px; border:1px solid var(--line); background:#fff;
+    display:block; margin-bottom:6px;
+  }
+  .pesan-modal{
+    position:fixed; inset:0; z-index:1001;
+    background:rgba(22,35,63,0.6);
+    display:none; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .pesan-modal.show{ display:flex; }
+  .pesan-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:20px;
+    width:100%; max-width:480px;
+    max-height:92vh; overflow:auto;
+    box-shadow:0 10px 40px rgba(0,0,0,0.3);
+  }
+  .pesan-card h3{ margin:0 0 10px; font-family:'Source Serif 4', serif; color:var(--navy); font-size:17px; }
+  .pesan-card textarea{ width:100%; font-size:13px; }
+  .pesan-gambar-judul{ font-size:12px; font-weight:600; color:var(--navy); margin:12px 0 6px; }
+  .pesan-gambar{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+  .pesan-gambar-item{ text-align:center; }
+  .pesan-gambar-item img{
+    width:100%; max-height:90px; object-fit:contain;
+    border:1px solid var(--line); border-radius:6px; background:#fff; margin-bottom:4px;
+  }
+  .pesan-gambar-item button{ font-size:11.5px; padding:5px 8px; width:100%; }
+  .pesan-hint{ font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .pesan-status{ font-size:12px; color:var(--green); min-height:16px; margin:8px 0; }
+  .pesan-actions{ display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+  .pejabat-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .pejabat-row select{ flex:1; min-width:150px; }
+  .detail-item{ font-size:12.5px; line-height:1.5; min-width:200px; max-width:320px; white-space:normal; }
+  .detail-item + .detail-item{ margin-top:6px; padding-top:6px; border-top:1px dashed var(--line); }
   .foto-thumb{
     width:44px; height:44px;
     object-fit:cover;
@@ -429,7 +515,7 @@
   <div class="topbar-inner">
     <div>
       <p class="eyebrow">Direktorat Jenderal Kekayaan Intelektual · Humas</p>
-      <h1 class="title">Hasil Laporan DM Humas</h1>
+      <h1 class="title">Hasil Laporan DM Humas v.1.0.1</h1>
       <p class="subtitle">Pencatatan laporan pesan masuk (DM) media sosial DJKI</p>
     </div>
     <div class="badge-date">Mulai dicatat: 01 Juli 2026</div>
@@ -460,20 +546,22 @@
         <div class="field">
           <label for="f-jenis">Jenis Laporan</label>
           <select id="f-jenis">
-            <option>Informasi Pendaftaran</option>
-            <option>Informasi Pasca Pendaftaran</option>
+            <option>Informasi Pendaftaran/Pencatatan</option>
+            <option>Informasi Pasca Pendaftaran/Pencatatan</option>
             <option>Informasi Download Sertifikat</option>
             <option>Informasi Status Pemeriksaan</option>
             <option>Informasi Koreksi Data Sertifikat</option>
-            <option>Web Error</option>
-            <option>Login Error</option>
-            <option>Email Error</option>
-            <option>Informasi Pembayaran PNBP</option>
-            <option>Informasi Kode Billing</option>
+            <option>Web Error Saat di Akses Pemohon</option>
+            <option>Tidak Bisa Login</option>
+            <option>Lupa Akun/Email</option>
+            <option>Mengecek Status Pembayaran PNBP</option>
+            <option>Bantuan Informasi Cara Pembayaran Kode Billing/PNBP</option>
             <option>Informasi Magang</option>
             <option>Informasi Kerjasama KI</option>
             <option>Informasi Wawancara Narasumber</option>
             <option>Informasi Umum KI</option>
+            <option>Informasi Pendaftaran Lewat Sentra KI</option>
+            <option>Informasi Keluhan Lewat SuperApp Kemenkum</option>
             <option>Hal Lainnya</option>
           </select>
         </div>
@@ -491,6 +579,7 @@
             <option>KIK</option>
             <option>DTLST</option>
             <option>IG</option>
+            <option>Rahasia Dagang</option>
             <option>Lainnya</option>
           </select>
         </div>
@@ -508,7 +597,7 @@
           <label for="f-status">Status</label>
           <select id="f-status">
             <option>Selesai</option>
-            <option>Sudah Diteruskan</option>
+            <option>Sudah Diteruskan Ke Tim Teknis</option>
           </select>
         </div>
         <div class="field">
@@ -519,14 +608,28 @@
             <option>Tiktok</option>
             <option>Facebook</option>
             <option>X</option>
+            <option>Thread</option>
           </select>
         </div>
         <div class="field">
-          <label for="f-foto">Foto Kejadian (opsional)</label>
-          <input type="file" id="f-foto" accept="image/jpeg,image/jpg,image/png">
-          <div id="fotoPreviewWrap" style="margin-top:8px; display:none;">
-            <img id="fotoPreview" src="" alt="Preview foto" style="max-height:90px; border-radius:7px; border:1px solid var(--line);">
-            <button type="button" class="del-btn" id="btnHapusFoto" style="margin-left:10px;">Hapus foto</button>
+          <label for="f-foto">Foto Kejadian (opsional, maksimal 3 gambar)</label>
+          <input type="file" id="f-foto" accept="image/jpeg,image/jpg,image/png" multiple>
+          <div id="fotoSlots" class="foto-slots"></div>
+        </div>
+        <div class="field">
+          <label for="f-detail">Detail Kendala (Opsional)</label>
+          <textarea id="f-detail" rows="6" placeholder="Tulis berita/isi keluhan dari pelanggan..."></textarea>
+          <label for="f-pejabat" style="margin-top:12px;">Daftar Pejabat</label>
+          <div class="pejabat-row">
+            <select id="f-pejabat">
+              <option value="">— Pilih pejabat —</option>
+              <option>Yuni Paten</option>
+              <option>Sigit Merek</option>
+              <option>Debby Cipta</option>
+              <option>Arum TI</option>
+              <option>Echa Darurat</option>
+            </select>
+            <button type="button" class="ghost" id="btnSalinPesan">Salin Pesan Untuk Pejabat</button>
           </div>
         </div>
       </div>
@@ -534,6 +637,11 @@
       <div class="actions">
         <button class="primary" id="btnSimpan">Simpan Laporan</button>
         <span id="saveMsg">Tersimpan ✓</span>
+      </div>
+
+      <div class="field" style="margin-top:22px;">
+        <label>Alternatif Jawaban</label>
+        <div id="altJawabanBox" class="alt-box"></div>
       </div>
       <p class="storage-note" id="storageNote"></p>
     </div>
@@ -570,6 +678,7 @@
               <th>Status</th>
               <th>Platform</th>
               <th>Foto</th>
+              <th>Detail Kendala</th>
               <th></th>
             </tr>
           </thead>
@@ -633,6 +742,26 @@
 
 </div><!-- /#appRoot -->
 
+<div id="pesanModal" class="pesan-modal">
+  <div class="pesan-card">
+    <h3>Pesan Untuk Pejabat</h3>
+    <textarea id="pesanText" readonly rows="11"></textarea>
+    <div id="pesanGambarWrap" style="display:none;">
+      <div class="pesan-gambar-judul">Gambar Kejadian</div>
+      <div id="pesanGambar" class="pesan-gambar"></div>
+      <div class="pesan-hint">Cara cepat: <b>Salin Jadi 1 Gambar</b> (laptop: teks + semua gambar jadi satu gambar, sekali tempel) atau <b>Bagikan</b> (HP: kirim teks + gambar sekaligus). Atau tempel teks dulu, lalu salin dan tempel gambar satu per satu.</div>
+      <div class="pesan-hint">Kalau teks tidak ikut saat memakai Bagikan, tempel teks pesan (sudah otomatis tersalin) di kolom keterangan.</div>
+    </div>
+    <div class="pesan-status" id="pesanStatus"></div>
+    <div class="pesan-actions">
+      <button type="button" class="primary" id="btnSalinUlang">Salin Pesan</button>
+      <button type="button" class="ghost" id="btnSalinGabungan" style="display:none;">Salin Jadi 1 Gambar</button>
+      <button type="button" class="ghost" id="btnBagikan" style="display:none;">Bagikan</button>
+      <button type="button" class="ghost" id="btnTutupPesan">Tutup</button>
+    </div>
+  </div>
+</div>
+
 <div id="photoLightbox"><img id="photoLightboxImg" src="" alt="Foto kejadian (ukuran penuh)"></div>
 
 <script>
@@ -656,6 +785,119 @@ const db = firebase.firestore();
 const COLLECTION = "laporan_dm";
 let unsubscribeEntries = null;
 
+// Alternatif Jawaban: referensi bacaan di halaman Input berdasarkan Rezim (tidak disimpan, tidak muncul di Hasil Data/Statistik).
+// Untuk menambah/mengubah, edit daftar di bawah ini. Rezim yang belum diisi menampilkan pesan kosong.
+const ALTERNATIF_JAWABAN = {
+  "Hak Cipta": [
+    { label: "Pengenalan", url: "https://dgip.go.id/menu-utama/hak-cipta/pengenalan" },
+    { label: "Prosedur", url: "https://dgip.go.id/menu-utama/hak-cipta/syarat-prosedur" },
+    { label: "Pasca Pendaftaran", url: "https://dgip.go.id/menu-utama/hak-cipta/pasca-permohonan-hak-cipta" },
+    { label: "Formulir Unduhan", url: "https://dgip.go.id/menu-utama/hak-cipta/formulir-dan-format-surat-hc" },
+    { label: "Biaya", url: "https://dgip.go.id/menu-utama/hak-cipta/biaya" },
+    { label: "Pencatatan Langsung", url: "https://hakcipta.dgip.go.id/auth/login?url=/" }
+  ],
+  "Merek": [
+    { label: "Pengenalan", url: "https://dgip.go.id/menu-utama/merek/pengenalan" },
+    { label: "Prosedur Daftar, Pemeriksaan, Sanggahan, Alur", url: "https://dgip.go.id/menu-utama/merek/syarat-prosedur" },
+    { label: "Prosedur Daftar Internasional", url: "https://dgip.go.id/menu-utama/merek/pendaftaran-merek-internasional" },
+    { label: "Perpanjangan Merek", url: "https://dgip.go.id/menu-utama/merek/informasi-perpanjangan-jangka-waktu-pelindungan-merek" },
+    { label: "Pasca Pendaftaran", url: "https://dgip.go.id/menu-utama/merek/pasca-permohonan-merek" },
+    { label: "Formulir Unduhan", url: "https://dgip.go.id/menu-utama/merek/formulir-dan-format-surat" },
+    { label: "Petunjuk Teknis Cara Daftar", url: "https://dgip.go.id/menu-utama/merek/petunjuk-teknis" },
+    { label: "Biaya", lines: ["- Umum : Rp2.800.000/kelas", "- UMK : Rp500.000/kelas"] },
+    { label: "Pencatatan Langsung", url: "https://merek.dgip.go.id", display: "merek.dgip.go.id" }
+  ],
+  "Paten": [
+    { label: "Pengenalan", url: "https://dgip.go.id/menu-utama/paten/pengenalan" },
+    { label: "Prosedur Daftar, Pemeriksaan, Alur", url: "https://dgip.go.id/menu-utama/paten/syarat-prosedur" },
+    { label: "Biaya Tahunan", url: "https://dgip.go.id/menu-utama/paten/informasi-peringatan-dini-sipd-pemeliharaan-paten" },
+    { label: "Pasca Pendaftaran", url: "https://dgip.go.id/menu-utama/paten/pasca-permohonan-paten" },
+    { label: "Formulir Unduhan", url: "https://dgip.go.id/menu-utama/paten/formulir-dan-format-surat" },
+    { label: "Petunjuk Teknis Cara Daftar", url: "https://dgip.go.id/menu-utama/paten/petunjuk-teknis" },
+    { label: "Pencatatan Langsung", url: "https://paten.dgip.go.id", display: "paten.dgip.go.id" }
+  ],
+  "Desain Industri": [
+    { label: "Pengenalan", url: "https://dgip.go.id/menu-utama/desain-industri/pengenalan" },
+    { label: "Prosedur Daftar, Pemeriksaan, Alur", url: "https://dgip.go.id/menu-utama/desain-industri/syarat-prosedur" },
+    { label: "Biaya", lines: [
+      "Membayar biaya permohonan Rp. 250.000,00 untuk Usaha Kecil dan Menengah (UKM)",
+      "dan Rp. 800.000,00 untuk non-UKM untuk setiap permohonan."
+    ] },
+    { label: "Pasca Pendaftaran", url: "https://dgip.go.id/menu-utama/desain-industri/pasca-permohonan-desain-industri" },
+    { label: "Formulir Unduhan", url: "https://dgip.go.id/menu-utama/desain-industri/formulir-dan-format-surat" },
+    { label: "Petunjuk Teknis Cara Daftar", url: "https://dgip.go.id/menu-utama/desain-industri/petunjuk-teknis" },
+    { label: "Pencatatan Langsung", url: "https://desainindustri.dgip.go.id/login" }
+  ],
+  "KIK": [
+    { label: "Pengenalan", url: "https://dgip.go.id/menu-utama/ki-komunal/pengenalan" },
+    { label: "Prosedur Daftar, Pemeriksaan, Alur", url: "https://dgip.go.id/menu-utama/ki-komunal/syarat-prosedur" },
+    { label: "Formulir Unduhan", url: "https://dgip.go.id/menu-utama/ki-komunal/formulir-dan-format-surat" },
+    { label: "Pendaftaran Langsung", url: "https://kikomunal-indonesia.dgip.go.id/home" }
+  ],
+  "DTLST": [
+    { label: "Pengenalan", url: "https://dgip.go.id/menu-utama/dtlst/pengenalan" },
+    { label: "Prosedur Daftar, Pemeriksaan, Alur", url: "https://dgip.go.id/menu-utama/dtlst/syarat-prosedur" },
+    { label: "Biaya", url: "https://dgip.go.id/menu-utama/dtlst/biaya" },
+    { label: "Pasca Pendaftaran", url: "https://dgip.go.id/menu-utama/dtlst/pasca-permohonan-dtlst" },
+    { label: "Formulir Unduhan", url: "https://dgip.go.id/menu-utama/dtlst/formulir-dan-format-surat" },
+    { label: "Daftar Langsung", url: "https://dtlst.dgip.go.id/login" }
+  ],
+  "IG": [
+    { label: "Pengenalan", url: "https://dgip.go.id/menu-utama/indikasi-geografis/pengenalan" },
+    { label: "Prosedur Daftar, Pemeriksaan, Alur", url: "https://dgip.go.id/menu-utama/indikasi-geografis/syarat-prosedur" },
+    { label: "Biaya", url: "https://dgip.go.id/menu-utama/indikasi-geografis/biaya" },
+    { label: "Pasca Pendaftaran", url: "https://dgip.go.id/menu-utama/indikasi-geografis/pasca-permohonan-indikasi-geografis" },
+    { label: "Formulir Unduhan", url: "https://dgip.go.id/menu-utama/indikasi-geografis/formulir-dan-format-surat" },
+    { label: "Melihat IG Yang Terdaftar", url: "https://dgip.go.id/menu-utama/indikasi-geografis/listing" },
+    { label: "Daftar Langsung", url: "https://ig.dgip.go.id/login" }
+  ],
+  "Rahasia Dagang": [
+    { label: "Pengenalan", url: "https://dgip.go.id/menu-utama/rahasia-dagang/pengenalan" },
+    { label: "Biaya", url: "https://dgip.go.id/menu-utama/rahasia-dagang/biaya" },
+    { label: "Daftar Langsung", url: "https://rd.dgip.go.id/login" }
+  ],
+  "Lainnya": [
+    { label: "Prosedur Pengaduan KI", url: "https://dgip.go.id/menu-utama/penyidikan-ki/sengketa?kategori=Pengaduan" },
+    { label: "Melapor Pengaduan KI", url: "https://pengaduan.dgip.go.id/home" },
+    { label: "Informasi Konsultan KI", url: "https://pdkki.dgip.go.id/" },
+    { label: "Sistem Klasifikasi Merek DJKI", url: "https://skm.dgip.go.id/" },
+    { label: "Status Bayar PNBP", url: "https://simpaki.dgip.go.id/billing/index" },
+    { label: "Siviki", lines: [
+      "Hai Kak, untuk lebih jelas dan detail tentang hal ini, kami sangat sarankan kakak berkonsultasi langsung secara online dengan layanan konsultasi kami di siviki.dgip.go.id agar tidak ada informasi yang terlewatkan ya"
+    ] },
+    { label: "Lupa Akun/Lupa Login", lines: [
+      "LUPA AKUN: Hai kak, mohon bersurat ke email halodjki@dgip.go.id, ditujukan kepada Direktorat Teknologi dan Informasi, mohon sertakan NIK, Nama Lengkap, scan KTP dan email yang pernah digunakan untuk mendaftar. Untuk detail teknisnya kakak bisa berkonsultasi langsung lewat Layanan konsultasi online kami di siviki.dgip.go.id ya"
+    ] },
+    { label: "Proses tertunda/Kelamaan", lines: [
+      "MinKI mohon maaf atas ketidaknyamanannya, pasca kebijakan 0 rupiah ini permohonan pencatatan ciptaan meningkat berkali kali lipat per harinya. Untuk permohonan yang belum keluar surat pencatatannya saat ini sedang dalam antrian pemeriksaan kelengkapannya ya \u{1F64F}\u{1F3FB}\u{1F64F}\u{1F3FB}"
+    ] },
+    { label: "PERCEPATAN", lines: [
+      "Mohon maaf ya kak untuk menunggu prosesnya, saat ini tidak ada layanan percepatan"
+    ] },
+    { label: "SERTIFIKAT WEBINAR IPTalks", lines: [
+      "Hai Kak, sertifikat akan dikirim via email yang digunakan saat pre test dan post test ya dengan alamat email yang sama. Dapat kami sampaikan bahwa peserta yang mendapat sertifikat hanya yang mengisi pre test dan post test oleh karena itu mohon dipastikan agar tidak ada perbedaan pada nama yang digunakan dalam pre test dan post test.",
+      "Terima kasih\u{1F64F}\u{1F3FB}"
+    ] },
+    { label: "Kode Billing Hak Cipta", lines: [
+      "Kode billing Rp 0 tetap terbit, tidak perlu melakukan pembayaran apapun karena akan otomatis dianggap terbayar ya kak, selanjutnya memasuki masa pemeriksaan berkas selama 3 hari ya kak. Mohon ditunggu dan cek inbox email kakak secara berkala. Jika sudah approved sertifikat dapat di download melalui akun kakak di bagian permohonan online ya."
+    ] }
+  ]
+};
+
+function alternatifJawabanHtml(rezim){
+  const list = ALTERNATIF_JAWABAN[rezim];
+  if(!list || list.length === 0){
+    return '<span style="color:var(--muted); font-size:12.5px;">Belum ada referensi jawaban untuk rezim ini.</span>';
+  }
+  return '<div class="alt-jawaban">' + list.map(it => {
+    if(it.lines){
+      return `<div>${escapeHtml(it.label)} :` +
+        it.lines.map(l => `<div class="alt-sub">${escapeHtml(l)}</div>`).join('') + `</div>`;
+    }
+    return `<div>${escapeHtml(it.label)} : <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener">${escapeHtml(it.display || it.url)}</a></div>`;
+  }).join('') + '</div>';
+}
+
 const REZIM_COLORS = {
   "Hak Cipta": "#9C1D2E",
   "Merek": "#C9A227",
@@ -664,18 +906,25 @@ const REZIM_COLORS = {
   "KIK": "#B84358",
   "DTLST": "#5B7FA6",
   "IG": "#8A5A0A",
+  "Rahasia Dagang": "#2A8C8C",
   "Lainnya": "#8A8578"
 };
+const STATUS_DITERUSKAN = "Sudah Diteruskan Ke Tim Teknis";
+// Data lama bernama "Sudah Diteruskan" otomatis dipetakan ke nama baru
+function normalizeStatus(st){
+  return st === "Sudah Diteruskan" ? STATUS_DITERUSKAN : st;
+}
 const STATUS_COLORS = {
   "Selesai": "#2F7A4F",
-  "Sudah Diteruskan": "#C9A227"
+  [STATUS_DITERUSKAN]: "#C9A227"
 };
 const PLATFORM_COLORS = {
   "Instagram": "#C13584",
   "Youtube": "#CC181E",
   "Tiktok": "#1F2937",
   "Facebook": "#1877F2",
-  "X": "#8A93A6"
+  "X": "#8A93A6",
+  "Thread": "#6B4FBB"
 };
 
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
@@ -701,9 +950,10 @@ function loadEntries(){
         jenis: data.jenis,
         rezim: data.rezim,
         jumlah: data.jumlah,
-        status: data.status,
+        status: normalizeStatus(data.status),
         platform: data.platform,
-        fotoData: data.fotoData || null
+        detailKendala: data.detailKendala || '',
+        fotoList: Array.isArray(data.fotoList) ? data.fotoList : (data.fotoData ? [data.fotoData] : [])
       };
     });
     updateConnBanner('ok', 'Tersambung ke Firebase');
@@ -725,7 +975,8 @@ function addEntryToDb(entry){
     platform: entry.platform,
     dibuatPada: firebase.firestore.FieldValue.serverTimestamp()
   };
-  if(entry.fotoData) payload.fotoData = entry.fotoData;
+  if(entry.detailKendala) payload.detailKendala = entry.detailKendala;
+  if(entry.fotoList && entry.fotoList.length) payload.fotoList = entry.fotoList;
   return db.collection(COLLECTION).add(payload);
 }
 
@@ -736,9 +987,10 @@ const MAX_FOTO_DATA_LENGTH = 700 * 1024; // batas aman panjang base64 (dokumen F
 // Mengompres gambar di browser (resize + turunkan kualitas JPEG) lalu
 // menghasilkan data URL base64 yang cukup kecil untuk disimpan langsung
 // sebagai field di dokumen Firestore (tanpa perlu Firebase Storage).
-function compressImageToDataUrl(file, maxDim, quality){
+function compressImageToDataUrl(file, maxDim, quality, maxLen){
   maxDim = maxDim || 1000;
   quality = quality || 0.72;
+  maxLen = maxLen || MAX_FOTO_DATA_LENGTH;
   return new Promise((resolve, reject)=>{
     const reader = new FileReader();
     reader.onerror = ()=> reject(new Error('Gagal membaca file foto.'));
@@ -756,16 +1008,16 @@ function compressImageToDataUrl(file, maxDim, quality){
         let q = quality;
         let dataUrl = canvas.toDataURL('image/jpeg', q);
         // Turunkan kualitas bertahap kalau masih terlalu besar
-        while(dataUrl.length > MAX_FOTO_DATA_LENGTH && q > 0.3){
+        while(dataUrl.length > maxLen && q > 0.3){
           q -= 0.1;
           dataUrl = canvas.toDataURL('image/jpeg', q);
         }
         // Kalau masih terlalu besar, kecilkan dimensi lalu coba lagi (rekursif, sekali)
-        if(dataUrl.length > MAX_FOTO_DATA_LENGTH && maxDim > 500){
-          resolve(compressImageToDataUrl(file, Math.round(maxDim * 0.7), 0.6));
+        if(dataUrl.length > maxLen && maxDim > 500){
+          resolve(compressImageToDataUrl(file, Math.round(maxDim * 0.7), 0.6, maxLen));
           return;
         }
-        if(dataUrl.length > MAX_FOTO_DATA_LENGTH){
+        if(dataUrl.length > maxLen){
           reject(new Error('Foto terlalu besar/kompleks untuk disimpan meski sudah dikompres. Coba foto lain.'));
           return;
         }
@@ -777,14 +1029,14 @@ function compressImageToDataUrl(file, maxDim, quality){
   });
 }
 
-function prosesFotoKejadian(file){
+function prosesFotoKejadian(file, maxLen){
   if(!ALLOWED_FOTO_TYPES.includes(file.type)){
     return Promise.reject(new Error('Format foto harus JPEG, JPG, atau PNG.'));
   }
   if(file.size > MAX_FOTO_RAW_SIZE){
     return Promise.reject(new Error('Ukuran foto asli maksimal 15MB.'));
   }
-  return compressImageToDataUrl(file);
+  return compressImageToDataUrl(file, undefined, undefined, maxLen);
 }
 
 function deleteEntriesFromDb(ids){
@@ -818,7 +1070,7 @@ function importBackup(file){
       const existingKeys = new Set(entries.map(groupKey));
       const toAdd = imported.filter(item=>{
         if(!item || !item.tanggal) return false;
-        return !existingKeys.has(groupKey(item));
+        return !existingKeys.has(groupKey({ ...item, status: normalizeStatus(item.status) }));
       });
 
       if(toAdd.length === 0){
@@ -834,11 +1086,13 @@ function importBackup(file){
           jenis: item.jenis,
           rezim: item.rezim,
           jumlah: item.jumlah,
-          status: item.status,
+          status: normalizeStatus(item.status),
           platform: item.platform,
           dibuatPada: firebase.firestore.FieldValue.serverTimestamp()
         };
-        if(item.fotoData) payload.fotoData = item.fotoData;
+        if(item.detailKendala) payload.detailKendala = item.detailKendala;
+        const fl = Array.isArray(item.fotoList) ? item.fotoList : (item.fotoData ? [item.fotoData] : []);
+        if(fl.length) payload.fotoList = fl;
         batch.set(ref, payload);
       });
       batch.commit()
@@ -880,6 +1134,15 @@ tanggalInput.min = MIN_DATE;
   tanggalInput.value = today >= MIN_DATE ? today : MIN_DATE;
 })();
 
+// ---------- Alternatif Jawaban (referensi, hanya tampilan) ----------
+const rezimSelect = document.getElementById('f-rezim');
+const altJawabanBox = document.getElementById('altJawabanBox');
+function updateAltJawaban(){
+  altJawabanBox.innerHTML = alternatifJawabanHtml(rezimSelect.value);
+}
+rezimSelect.addEventListener('change', updateAltJawaban);
+updateAltJawaban();
+
 // ---------- Hal Lainnya ----------
 const jenisSelect = document.getElementById('f-jenis');
 const wrapKeteranganLainnya = document.getElementById('wrapKeteranganLainnya');
@@ -896,34 +1159,376 @@ function toggleKeteranganLainnya(){
 jenisSelect.addEventListener('change', toggleKeteranganLainnya);
 toggleKeteranganLainnya();
 
-// ---------- Foto Kejadian ----------
+// ---------- Foto Kejadian (maksimal 3 gambar) ----------
+const FOTO_MAX = 3;
+const FOTO_TOTAL_BUDGET = 880000; // total panjang base64 semua gambar (dokumen Firestore maks ~1MB)
 const fotoInput = document.getElementById('f-foto');
-const fotoPreviewWrap = document.getElementById('fotoPreviewWrap');
-const fotoPreview = document.getElementById('fotoPreview');
+const fotoSlotsEl = document.getElementById('fotoSlots');
+const fotoSlots = [];
 
+function buatSlotFoto(i){
+  const el = document.createElement('div');
+  el.className = 'foto-slot';
+
+  const title = document.createElement('div');
+  title.className = 'foto-slot-title';
+  title.textContent = 'Gambar ' + (i + 1);
+
+  const zone = document.createElement('div');
+  zone.className = 'paste-zone';
+  zone.contentEditable = 'true';
+  zone.spellcheck = false;
+  zone.setAttribute('data-placeholder', 'Klik di sini, lalu tekan Ctrl+V');
+
+  const filled = document.createElement('div');
+  filled.className = 'foto-slot-filled';
+  filled.style.display = 'none';
+  const img = document.createElement('img');
+  img.alt = 'Gambar ' + (i + 1);
+  const del = document.createElement('button');
+  del.type = 'button';
+  del.className = 'del-btn';
+  del.textContent = 'Hapus';
+  filled.appendChild(img);
+  filled.appendChild(del);
+
+  el.appendChild(title);
+  el.appendChild(zone);
+  el.appendChild(filled);
+  fotoSlotsEl.appendChild(el);
+
+  // Kotak tempel hanya menerima tempel gambar (tidak bisa diketik)
+  zone.addEventListener('beforeinput', (e)=> e.preventDefault());
+  zone.addEventListener('drop', (e)=> e.preventDefault());
+  del.addEventListener('click', ()=> kosongkanSlotFoto(i));
+
+  return { el, zone, filled, img, file: null, url: null };
+}
+for(let i = 0; i < FOTO_MAX; i++) fotoSlots.push(buatSlotFoto(i));
+
+function errorFoto(file){
+  if(!ALLOWED_FOTO_TYPES.includes(file.type)) return 'Format foto harus JPEG, JPG, atau PNG.';
+  if(file.size > MAX_FOTO_RAW_SIZE) return 'Ukuran foto asli maksimal 15MB.';
+  return null;
+}
+
+function isiSlotFoto(i, file){
+  const err = errorFoto(file);
+  if(err){ alert(err); return false; }
+  const s = fotoSlots[i];
+  if(s.url) URL.revokeObjectURL(s.url);
+  s.file = file;
+  s.url = URL.createObjectURL(file);
+  s.img.src = s.url;
+  s.zone.style.display = 'none';
+  s.filled.style.display = 'block';
+  s.el.classList.add('flash');
+  setTimeout(()=> s.el.classList.remove('flash'), 900);
+  return true;
+}
+
+function kosongkanSlotFoto(i){
+  const s = fotoSlots[i];
+  if(s.url) URL.revokeObjectURL(s.url);
+  s.file = null;
+  s.url = null;
+  s.img.removeAttribute('src');
+  s.filled.style.display = 'none';
+  s.zone.style.display = '';
+}
+
+function kosongkanSemuaFoto(){
+  fotoSlots.forEach((_, i) => kosongkanSlotFoto(i));
+}
+
+// Mengembalikan 'ok' | 'gagal' (format/ukuran salah) | 'penuh' (3 kotak terisi semua)
+function tambahFotoKeSlot(file, preferIdx){
+  let idx = (preferIdx != null && !fotoSlots[preferIdx].file)
+    ? preferIdx
+    : fotoSlots.findIndex(s => !s.file);
+  if(idx === -1){
+    alert('Ketiga kotak gambar sudah terisi (maksimal ' + FOTO_MAX + '). Hapus salah satu dulu untuk mengganti.');
+    return 'penuh';
+  }
+  return isiSlotFoto(idx, file) ? 'ok' : 'gagal';
+}
+
+// Pilih file (boleh lebih dari satu) -> mengisi kotak yang masih kosong secara berurutan
 fotoInput.addEventListener('change', ()=>{
-  const file = fotoInput.files[0];
-  if(!file){ fotoPreviewWrap.style.display = 'none'; return; }
-  if(!ALLOWED_FOTO_TYPES.includes(file.type)){
-    alert('Format foto harus JPEG, JPG, atau PNG.');
-    fotoInput.value = '';
-    fotoPreviewWrap.style.display = 'none';
-    return;
+  const files = Array.from(fotoInput.files || []);
+  for(const f of files){
+    if(tambahFotoKeSlot(f) === 'penuh') break;
   }
-  if(file.size > MAX_FOTO_RAW_SIZE){
-    alert('Ukuran foto asli maksimal 15MB.');
-    fotoInput.value = '';
-    fotoPreviewWrap.style.display = 'none';
-    return;
-  }
-  fotoPreview.src = URL.createObjectURL(file);
-  fotoPreviewWrap.style.display = 'block';
+  fotoInput.value = '';
 });
 
-document.getElementById('btnHapusFoto').addEventListener('click', ()=>{
-  fotoInput.value = '';
-  fotoPreviewWrap.style.display = 'none';
+// ---------- Tempel gambar dari clipboard (Ctrl+V) ----------
+function ambilGambarDariClipboard(e){
+  const items = (e.clipboardData && e.clipboardData.items) ? Array.from(e.clipboardData.items) : [];
+  const item = items.find(it => it.kind === 'file' && it.type.startsWith('image/'));
+  return item ? item.getAsFile() : null;
+}
+
+document.addEventListener('paste', (e)=>{
+  if(!document.getElementById('panel-input').classList.contains('active')) return;
+  const t = e.target;
+  const zoneIdx = fotoSlots.findIndex(s => s.zone === t);
+  const sedangMengetik = t && zoneIdx === -1 &&
+    (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type === 'text') || t.isContentEditable);
+  if(sedangMengetik) return;           // jangan ganggu paste teks di kolom isian lain
+  const file = ambilGambarDariClipboard(e);
+  if(!file) return;
+  e.preventDefault();
+  // Ditempel di kotak tertentu -> masuk kotak itu; kalau tidak -> kotak kosong pertama
+  tambahFotoKeSlot(file, zoneIdx === -1 ? null : zoneIdx);
 });
+
+// ---------- Salin Pesan Untuk Pejabat (pop up) ----------
+const pesanModal = document.getElementById('pesanModal');
+const pesanText = document.getElementById('pesanText');
+const pesanStatus = document.getElementById('pesanStatus');
+
+function salinTeksPesan(){
+  const fallback = ()=> new Promise((resolve, reject)=>{
+    try{
+      pesanText.focus();
+      pesanText.select();
+      document.execCommand('copy') ? resolve() : reject(new Error('copy gagal'));
+    }catch(err){ reject(err); }
+  });
+  const proses = (navigator.clipboard && window.isSecureContext)
+    ? navigator.clipboard.writeText(pesanText.value).catch(fallback)
+    : fallback();
+  return proses
+    .then(()=>{ pesanStatus.textContent = '✓ Pesan sudah disalin, tinggal paste (Ctrl+V) di chat.'; })
+    .catch(()=>{ pesanStatus.textContent = 'Belum tersalin otomatis. Blok teks di atas lalu salin manual (Ctrl+C).'; });
+}
+
+function tutupPesan(){ pesanModal.classList.remove('show'); }
+
+// Menyalin 1 gambar ke clipboard (clipboard umumnya hanya menerima PNG, jadi dikonversi lewat canvas)
+function salinGambarKeClipboard(file){
+  if(!(navigator.clipboard && window.ClipboardItem && window.isSecureContext)){
+    return Promise.reject(new Error('tidak didukung'));
+  }
+  return new Promise((resolve, reject)=>{
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      canvas.getContext('2d').drawImage(img, 0, 0);
+      canvas.toBlob(blob=>{
+        URL.revokeObjectURL(url);
+        blob ? resolve(blob) : reject(new Error('konversi gagal'));
+      }, 'image/png');
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error('gambar gagal dimuat')); };
+    img.src = url;
+  }).then(blob => navigator.clipboard.write([ new ClipboardItem({ 'image/png': blob }) ]));
+}
+
+function canvasKePngBlob(canvas){
+  return new Promise((resolve, reject)=>{
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('konversi gagal')), 'image/png');
+  });
+}
+
+function tulisPngKeClipboard(blob){
+  return navigator.clipboard.write([ new ClipboardItem({ 'image/png': blob }) ]);
+}
+
+function clipboardGambarDidukung(){
+  return !!(navigator.clipboard && window.ClipboardItem && window.isSecureContext);
+}
+
+function muatGambar(url){
+  return new Promise((resolve, reject)=>{
+    const img = new Image();
+    img.onload = ()=> resolve(img);
+    img.onerror = ()=> reject(new Error('gambar gagal dimuat'));
+    img.src = url;
+  });
+}
+
+// Membungkus teks per kata agar muat di lebar tertentu (kata yang sangat panjang, mis. URL, dipotong per huruf)
+function bungkusTeks(ctx, text, maxWidth){
+  const lines = [];
+  text.split('\n').forEach(par=>{
+    if(par.trim() === ''){ lines.push(''); return; }
+    let line = '';
+    par.split(' ').forEach(word=>{
+      let w = word;
+      while(ctx.measureText(w).width > maxWidth){
+        if(line){ lines.push(line); line = ''; }
+        let cut = w.length - 1;
+        while(cut > 1 && ctx.measureText(w.slice(0, cut)).width > maxWidth) cut--;
+        lines.push(w.slice(0, cut));
+        w = w.slice(cut);
+      }
+      const test = line ? line + ' ' + w : w;
+      if(line && ctx.measureText(test).width > maxWidth){ lines.push(line); line = w; }
+      else line = test;
+    });
+    lines.push(line);
+  });
+  return lines;
+}
+
+// Teks pesan + semua gambar kejadian digabung menjadi 1 gambar PNG
+function buatGambarGabungan(teks, daftarUrl){
+  const W = 1080, PAD = 40, FONT = 28, LH = 40, GAP = 24, MAXH = 1400;
+  const innerW = W - PAD * 2;
+  const font = FONT + 'px "Segoe UI", Arial, sans-serif';
+  const ukur = document.createElement('canvas').getContext('2d');
+  ukur.font = font;
+  const lines = bungkusTeks(ukur, teks, innerW);
+
+  return Promise.all(daftarUrl.map(muatGambar)).then(imgs=>{
+    const dims = imgs.map(im=>{
+      let w = Math.min(innerW, im.naturalWidth);
+      let h = im.naturalHeight * (w / im.naturalWidth);
+      if(h > MAXH){ w = w * (MAXH / h); h = MAXH; }
+      return { w, h };
+    });
+    const tinggiTeks = lines.length * LH;
+    const tinggi = Math.ceil(PAD + tinggiTeks + dims.reduce((a, d) => a + GAP + d.h, 0) + PAD);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = tinggi;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, tinggi);
+    ctx.fillStyle = '#1B2438';
+    ctx.font = font;
+    ctx.textBaseline = 'top';
+    lines.forEach((ln, i) => ctx.fillText(ln, PAD, PAD + i * LH));
+
+    let y = PAD + tinggiTeks;
+    imgs.forEach((im, i)=>{
+      y += GAP;
+      ctx.drawImage(im, PAD, y, dims[i].w, dims[i].h);
+      y += dims[i].h;
+    });
+    return canvas;
+  });
+}
+
+function daftarSlotTerisi(){
+  return fotoSlots.map((sl, i) => ({ sl, i })).filter(x => x.sl.file);
+}
+
+function salinGabungan(){
+  const terisi = daftarSlotTerisi();
+  pesanStatus.textContent = 'Membuat gambar gabungan...';
+  buatGambarGabungan(pesanText.value, terisi.map(x => x.sl.url))
+    .then(canvasKePngBlob)
+    .then(tulisPngKeClipboard)
+    .then(()=>{ pesanStatus.textContent = '✓ Teks + gambar sudah disalin sebagai 1 gambar, tinggal paste (Ctrl+V) di chat.'; })
+    .catch(()=>{ pesanStatus.textContent = 'Browser belum bisa menyalin gambar otomatis. Gunakan Salin Pesan dan Salin Gambar satu per satu.'; });
+}
+
+// File untuk menu Bagikan (diberi nama unik agar tidak bentrok, mis. beberapa "image.png")
+function fileUntukBagikan(){
+  return daftarSlotTerisi().map(({ sl, i })=>{
+    const jpeg = sl.file.type === 'image/jpeg' || sl.file.type === 'image/jpg';
+    return new File([sl.file], 'gambar-' + (i + 1) + (jpeg ? '.jpg' : '.png'), { type: jpeg ? 'image/jpeg' : 'image/png' });
+  });
+}
+
+function bagikanDidukung(files){
+  if(!navigator.share) return false;
+  if(files.length === 0) return true;
+  return !!(navigator.canShare && navigator.canShare({ files }));
+}
+
+function bagikanPesan(){
+  const files = fileUntukBagikan();
+  const data = { text: pesanText.value };
+  if(files.length) data.files = files;
+  navigator.share(data)
+    .then(()=>{ pesanStatus.textContent = '✓ Menu bagikan dibuka.'; })
+    .catch(err=>{
+      if(err && err.name === 'AbortError') return;   // dibatalkan pengguna
+      pesanStatus.textContent = 'Menu bagikan tidak bisa dibuka di perangkat ini. Gunakan Salin Pesan.';
+    });
+}
+
+function salinGambar(file, no){
+  salinGambarKeClipboard(file)
+    .then(()=>{ pesanStatus.textContent = '✓ Gambar ' + no + ' sudah disalin, tinggal paste (Ctrl+V) di chat.'; })
+    .catch(()=>{ pesanStatus.textContent = 'Browser belum bisa menyalin gambar otomatis. Klik kanan gambar di atas lalu pilih "Salin gambar".'; });
+}
+
+// Menampilkan gambar dari kotak Foto Kejadian (Gambar 1-3) di dalam pop up
+function isiGambarPesan(){
+  const wrap = document.getElementById('pesanGambarWrap');
+  const box = document.getElementById('pesanGambar');
+  box.innerHTML = '';
+  const terisi = fotoSlots.map((sl, i) => ({ sl, i })).filter(x => x.sl.file);
+  wrap.style.display = terisi.length ? 'block' : 'none';
+  document.getElementById('btnSalinGabungan').style.display = (terisi.length && clipboardGambarDidukung()) ? '' : 'none';
+  document.getElementById('btnBagikan').style.display = bagikanDidukung(fileUntukBagikan()) ? '' : 'none';
+  terisi.forEach(({ sl, i })=>{
+    const item = document.createElement('div');
+    item.className = 'pesan-gambar-item';
+    const img = document.createElement('img');
+    img.src = sl.url;
+    img.alt = 'Gambar ' + (i + 1);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ghost';
+    btn.textContent = 'Salin Gambar ' + (i + 1);
+    btn.addEventListener('click', ()=> salinGambar(sl.file, i + 1));
+    item.appendChild(img);
+    item.appendChild(btn);
+    box.appendChild(item);
+  });
+}
+
+document.getElementById('btnSalinPesan').addEventListener('click', ()=>{
+  const detail = document.getElementById('f-detail').value.trim();
+  const pejabatSelect = document.getElementById('f-pejabat');
+  const namaPejabat = pejabatSelect.value;
+
+  if(!detail){
+    alert('Isi Detail Kendala terlebih dahulu.');
+    document.getElementById('f-detail').focus();
+    return;
+  }
+  if(!namaPejabat){
+    alert('Pilih pejabat terlebih dahulu.');
+    pejabatSelect.focus();
+    return;
+  }
+
+  const jenis = document.getElementById('f-jenis').value === 'Hal Lainnya'
+    ? (keteranganLainnyaInput.value.trim() || 'Hal Lainnya')
+    : document.getElementById('f-jenis').value;
+  const tgl = tanggalInput.value ? formatTanggal(tanggalInput.value) : '-';
+
+  pesanText.value =
+    `Halo Kakak ${namaPejabat}, berikut laporan kendala dari DM Humas, helep pliss :\n\n` +
+    `Tanggal : ${tgl}\n` +
+    `Jenis Laporan : ${jenis}\n` +
+    `Rezim : ${document.getElementById('f-rezim').value}\n` +
+    `Platform : ${document.getElementById('f-platform').value}\n\n` +
+    `Detail Kendala:\n${detail}`;
+
+  pesanStatus.textContent = '';
+  isiGambarPesan();
+  pesanModal.classList.add('show');
+  salinTeksPesan();
+});
+
+document.getElementById('btnSalinUlang').addEventListener('click', salinTeksPesan);
+document.getElementById('btnSalinGabungan').addEventListener('click', salinGabungan);
+document.getElementById('btnBagikan').addEventListener('click', bagikanPesan);
+document.getElementById('btnTutupPesan').addEventListener('click', tutupPesan);
+pesanModal.addEventListener('click', (e)=>{ if(e.target === pesanModal) tutupPesan(); });
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') tutupPesan(); });
 
 document.getElementById('btnSimpan').addEventListener('click', (e)=>{
   const tanggal = tanggalInput.value;
@@ -943,13 +1548,14 @@ document.getElementById('btnSimpan').addEventListener('click', (e)=>{
   }
 
   const btn = e.currentTarget;
-  const fotoFile = fotoInput.files[0] || null;
+  const filesFoto = fotoSlots.filter(x => x.file).map(x => x.file);
   btn.disabled = true;
   const originalLabel = btn.textContent;
-  if(fotoFile) btn.textContent = 'Memproses foto...';
+  if(filesFoto.length) btn.textContent = 'Memproses foto...';
+  const maxLenPerFoto = filesFoto.length <= 1 ? MAX_FOTO_DATA_LENGTH : Math.floor(FOTO_TOTAL_BUDGET / filesFoto.length);
 
-  (fotoFile ? prosesFotoKejadian(fotoFile) : Promise.resolve(null))
-    .then(fotoData=>{
+  Promise.all(filesFoto.map(f => prosesFotoKejadian(f, maxLenPerFoto)))
+    .then(fotoList=>{
       btn.textContent = originalLabel;
       const entry = {
         tanggal,
@@ -958,15 +1564,16 @@ document.getElementById('btnSimpan').addEventListener('click', (e)=>{
         jumlah: parseInt(document.getElementById('f-jumlah').value, 10),
         status: document.getElementById('f-status').value,
         platform: document.getElementById('f-platform').value,
-        fotoData
+        detailKendala: document.getElementById('f-detail').value.trim(),
+        fotoList
       };
       return addEntryToDb(entry);
     })
     .then(()=>{
       flashSaved();
-      fotoInput.value = '';
-      fotoPreviewWrap.style.display = 'none';
+      kosongkanSemuaFoto();
       keteranganLainnyaInput.value = '';
+      document.getElementById('f-detail').value = '';
     })
     .catch(err=>{
       console.error('Gagal menyimpan ke Firebase', err);
@@ -1007,58 +1614,63 @@ function cetakAbangku(){
   const sum = (list) => list.reduce((a,r)=>a+r.jumlah, 0);
   const labelJenisRezim = (r) => `${r.jenis} ${r.rezim}`;
 
-  let out = '';
 
-  // ---- Bagian 1: rincian per kanal (hanya kanal yang ada datanya) ----
-  const platformOrder = ['Youtube','Facebook','Instagram','Tiktok','X'];
-  const platformLabel = { Youtube:'Youtube', Facebook:'FB', Instagram:'Instagram', Tiktok:'Tiktok', X:'X' };
+  // ---- Bagian 1: total semua kanal, rincian layanan, dan total per rezim ----
+  let out = `LAPORAN ADUAN MEDSOS – DJKI_KEMENKUM\n`;
+  out += `${judulTanggal}\n\n`;
+  out += `Total Jumlah Laporan Aduan & DM Instagram, TikTok, Youtube, Facebook, X, Thread : ${sum(dayEntries)}\n`;
 
-  platformOrder.forEach(p=>{
-    const rows = dayEntries.filter(e => e.platform === p);
-    if(rows.length === 0) return;
-
-    out += `${judulTanggal} DM ${platformLabel[p]} : ${sum(rows)}\n`;
-
-    const grouped = new Map();
-    rows.forEach(r=>{
-      const key = r.jenis + '|' + r.rezim;
-      grouped.set(key, (grouped.get(key) || 0) + r.jumlah);
-    });
-    grouped.forEach((jumlah, key)=>{
-      const [jenis, rezim] = key.split('|');
-      out += `* ${jenis} ${rezim}${jumlah > 1 ? ' (' + jumlah + ')' : ''}\n`;
-    });
+  const perLayanan = new Map();
+  dayEntries.forEach(r=>{
+    const label = labelJenisRezim(r);
+    perLayanan.set(label, (perLayanan.get(label) || 0) + r.jumlah);
   });
+  perLayanan.forEach((jumlah, label)=>{
+    out += `* ${label}${jumlah > 1 ? ' (' + jumlah + ')' : ''}\n`;
+  });
+
+  out += `\n`;
+
+  ['Merek','Hak Cipta','Paten','IG','KIK','Rahasia Dagang','DTLST','Desain Industri','Lainnya'].forEach(rz=>{
+    out += `Laporan Aduan ${rz} : ${sum(dayEntries.filter(e => e.rezim === rz))} laporan\n`;
+  });
+  out += `\n`;
 
   // ---- Bagian 2: ringkasan laporan aduan medsos ----
   const platformTotal = (p) => sum(dayEntries.filter(e => e.platform === p));
   const totalAduan = sum(dayEntries);
   const sudahTertangani = sum(dayEntries.filter(e => e.status === 'Selesai'));
-  const dalamProses = sum(dayEntries.filter(e => e.status === 'Sudah Diteruskan'));
+  const dalamProses = sum(dayEntries.filter(e => e.status === STATUS_DITERUSKAN));
 
-  out += `LAPORAN ADUAN MEDSOS – DJKI_KEMENKUM\n`;
-  out += `${judulTanggal}\n`;
-  out += `1. Total Aduan Masuk: ${totalAduan}\n`;
+  out += `1. Total Aduan Masuk: ${totalAduan}\n\n`;
   out += `2. Kanal Media Sosial (Jumlah Aduan Masuk)\n`;
-  out += `a. Instagram: ${platformTotal('Instagram')}\n`;
-  out += `b. Twitter: ${platformTotal('X')}\n`;
-  out += `c. Facebook: ${platformTotal('Facebook')}\n`;
-  out += `d. TikTok: ${platformTotal('Tiktok')}\n`;
-  out += `e. YouTube: ${platformTotal('Youtube')}\n`;
-  out += `3. Tindak Lanjut:\n`;
-  out += `a. Sudah Tertangani: ${sudahTertangani}\n`;
-  out += `b. Dalam Proses: ${dalamProses}\n`;
-  out += `4. Layanan yang Banyak Ditanyakan:\n`;
+  out += `a. Instagram: ${platformTotal('Instagram')} laporan\n`;
+  out += `b. Twitter: ${platformTotal('X')} laporan\n`;
+  out += `c. Facebook: ${platformTotal('Facebook')} laporan\n`;
+  out += `d. TikTok: ${platformTotal('Tiktok')} laporan\n`;
+  out += `e. YouTube: ${platformTotal('Youtube')} laporan\n`;
+  out += `f. Thread: ${platformTotal('Thread')} laporan\n`;
+  out += `\n3. Tindak Lanjut:\n`;
+  out += `a. Sudah Tertangani: ${sudahTertangani} laporan\n`;
+  out += `b. Dalam Proses: ${dalamProses} laporan\n`;
+  out += `\n4. Layanan yang Banyak Ditanyakan:\n`;
 
-  const uniqueLayanan = new Map();
+  // Hanya layanan dengan jumlah laporan terbanyak hari itu (semua kanal digabung).
+  // Kalau ada beberapa yang jumlahnya sama-sama tertinggi, semuanya ditampilkan.
+  const jumlahLayanan = new Map();
   dayEntries.forEach(r=>{
-    const key = r.jenis + '|' + r.rezim;
-    if(!uniqueLayanan.has(key)) uniqueLayanan.set(key, labelJenisRezim(r));
+    const label = labelJenisRezim(r);
+    jumlahLayanan.set(label, (jumlahLayanan.get(label) || 0) + r.jumlah);
   });
-  uniqueLayanan.forEach(label => { out += `* ${label}\n`; });
+  const jumlahTertinggi = Math.max(...jumlahLayanan.values());
+  jumlahLayanan.forEach((jumlah, label)=>{
+    if(jumlah === jumlahTertinggi) out += `* ${label} berjumlah ${jumlah} laporan\n`;
+  });
+  out += `\n`;
 
   out += `5. Isu Menonjol:\n`;
-  out += `-\n`;
+  const isu = [...jumlahLayanan].filter(([, j]) => j === jumlahTertinggi).map(([label]) => label).join(' dan ');
+  out += `* ${isu} berjumlah ${jumlahTertinggi} laporan menjadi isu yang paling banyak ditanyakan pengguna web DJKI di Medsos Humas DJKI hari ini\n`;
 
   const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
@@ -1086,7 +1698,13 @@ function statusTagClass(status){
   return status === 'Selesai' ? 'selesai' : 'diteruskan';
 }
 function platformClass(p){
-  return { Instagram:'platform-ig', Youtube:'platform-yt', Tiktok:'platform-tt', Facebook:'platform-fb', X:'platform-x' }[p] || '';
+  return { Instagram:'platform-ig', Youtube:'platform-yt', Tiktok:'platform-tt', Facebook:'platform-fb', X:'platform-x', Thread:'platform-th' }[p] || '';
+}
+
+function escapeHtml(str){
+  return String(str == null ? '' : str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
 function groupKey(e){
@@ -1106,12 +1724,13 @@ function renderHasil(){
   rows.forEach(e=>{
     const key = groupKey(e);
     if(!grouped.has(key)){
-      grouped.set(key, { ...e, jumlah: 0, ids: [], fotos: [] });
+      grouped.set(key, { ...e, jumlah: 0, ids: [], fotos: [], details: [] });
     }
     const g = grouped.get(key);
     g.jumlah += e.jumlah;
     g.ids.push(e.id);
-    if(e.fotoData) g.fotos.push(e.fotoData);
+    (e.fotoList || []).forEach(f => g.fotos.push(f));
+    if(e.detailKendala) g.details.push(e.detailKendala);
   });
   const displayRows = Array.from(grouped.values());
   lastDisplayRows = displayRows;
@@ -1132,14 +1751,18 @@ function renderHasil(){
     const fotoCell = e.fotos.length
       ? e.fotos.map(data => `<img class="foto-thumb" src="${data}" alt="Foto kejadian" data-full="${data}">`).join('')
       : '<span style="color:var(--muted); font-size:12px;">—</span>';
+    const detailCell = e.details.length
+      ? e.details.map(d => `<div class="detail-item">${escapeHtml(d).replace(/\n/g,'<br>')}</div>`).join('')
+      : '<span style="color:var(--muted); font-size:12px;">—</span>';
     tr.innerHTML = `
       <td>${formatTanggal(e.tanggal)}</td>
-      <td>${e.jenis}</td>
+      <td>${escapeHtml(e.jenis)}</td>
       <td>${e.rezim}</td>
       <td>${e.jumlah}</td>
       <td><span class="tag ${statusTagClass(e.status)}">${e.status}</span></td>
       <td><span class="${platformClass(e.platform)}">${e.platform}</span></td>
       <td>${fotoCell}</td>
+      <td>${detailCell}</td>
       <td><button class="del-btn" data-ids="${e.ids.join(',')}">Hapus</button></td>
     `;
     body.appendChild(tr);
