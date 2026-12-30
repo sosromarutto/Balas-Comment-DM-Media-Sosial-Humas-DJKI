@@ -1615,26 +1615,8 @@ function cetakAbangku(){
   const labelJenisRezim = (r) => `${r.jenis} ${r.rezim}`;
 
 
-  // ---- Bagian 1: total semua kanal, rincian layanan, dan total per rezim ----
   let out = `LAPORAN ADUAN MEDSOS – DJKI_KEMENKUM\n`;
   out += `${judulTanggal}\n\n`;
-  out += `Total Jumlah Laporan Aduan & DM Instagram, TikTok, Youtube, Facebook, X, Thread : ${sum(dayEntries)}\n`;
-
-  const perLayanan = new Map();
-  dayEntries.forEach(r=>{
-    const label = labelJenisRezim(r);
-    perLayanan.set(label, (perLayanan.get(label) || 0) + r.jumlah);
-  });
-  perLayanan.forEach((jumlah, label)=>{
-    out += `* ${label}${jumlah > 1 ? ' (' + jumlah + ')' : ''}\n`;
-  });
-
-  out += `\n`;
-
-  ['Merek','Hak Cipta','Paten','IG','KIK','Rahasia Dagang','DTLST','Desain Industri','Lainnya'].forEach(rz=>{
-    out += `Laporan Aduan ${rz} : ${sum(dayEntries.filter(e => e.rezim === rz))} laporan\n`;
-  });
-  out += `\n`;
 
   // ---- Bagian 2: ringkasan laporan aduan medsos ----
   const platformTotal = (p) => sum(dayEntries.filter(e => e.platform === p));
@@ -1642,7 +1624,7 @@ function cetakAbangku(){
   const sudahTertangani = sum(dayEntries.filter(e => e.status === 'Selesai'));
   const dalamProses = sum(dayEntries.filter(e => e.status === STATUS_DITERUSKAN));
 
-  out += `1. Total Aduan Masuk: ${totalAduan}\n\n`;
+  out += `1. Total Aduan Masuk: ${totalAduan}\n`;
   out += `2. Kanal Media Sosial (Jumlah Aduan Masuk)\n`;
   out += `a. Instagram: ${platformTotal('Instagram')} laporan\n`;
   out += `b. Twitter: ${platformTotal('X')} laporan\n`;
@@ -1655,22 +1637,18 @@ function cetakAbangku(){
   out += `b. Dalam Proses: ${dalamProses} laporan\n`;
   out += `\n4. Layanan yang Banyak Ditanyakan:\n`;
 
-  // Hanya layanan dengan jumlah laporan terbanyak hari itu (semua kanal digabung).
-  // Kalau ada beberapa yang jumlahnya sama-sama tertinggi, semuanya ditampilkan.
+  // Semua layanan hari itu (semua kanal digabung)
   const jumlahLayanan = new Map();
   dayEntries.forEach(r=>{
     const label = labelJenisRezim(r);
     jumlahLayanan.set(label, (jumlahLayanan.get(label) || 0) + r.jumlah);
   });
-  const jumlahTertinggi = Math.max(...jumlahLayanan.values());
-  jumlahLayanan.forEach((jumlah, label)=>{
-    if(jumlah === jumlahTertinggi) out += `* ${label} berjumlah ${jumlah} laporan\n`;
+  [...jumlahLayanan].sort((a, b) => b[1] - a[1]).forEach(([label, jumlah])=>{
+    out += `* ${label} (${jumlah})\n`;
   });
-  out += `\n`;
 
-  out += `5. Isu Menonjol:\n`;
-  const isu = [...jumlahLayanan].filter(([, j]) => j === jumlahTertinggi).map(([label]) => label).join(' dan ');
-  out += `* ${isu} berjumlah ${jumlahTertinggi} laporan menjadi isu yang paling banyak ditanyakan pengguna web DJKI di Medsos Humas DJKI hari ini\n`;
+  out += `\n5. Isu Menonjol:\n`;
+  out += `-\n`;
 
   const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
